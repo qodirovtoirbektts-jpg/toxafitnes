@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Toxa Fitnes — Erkaklar Bodibilding va Kuch Darsligi (10 Bob)</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --fire:#ff4500;
+  --gold-fire:#ffa500;
+  --fire-glow:rgba(255,69,0,0.4);
+  --dark:#08090d;
+  --panel:rgba(18,20,28,0.88);
+  --border:rgba(255,69,0,0.25);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+canvas#emberCanvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+.site-content{position:relative;z-index:1;}
+
+header{
+  padding:1.2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(8,9,13,0.92);
+  backdrop-filter:blur(18px);
+  border-bottom:2px solid var(--fire);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.brand{
+  font-family:'Oswald',sans-serif;
+  font-size:2rem;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand span{color:var(--fire);}
+nav{display:flex;gap:1.8rem;align-items:center;}
+nav a{font-family:'Oswald',sans-serif;font-size:1.15rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:all 0.3s;}
+nav a:hover{color:var(--fire);}
+.lang-box{display:flex;border:1px solid var(--border);border-radius:4px;}
+.l-btn{background:transparent;border:none;color:var(--muted);font-family:'Oswald',sans-serif;font-size:0.95rem;padding:3px 10px;cursor:pointer;}
+.l-btn.active{background:var(--fire);color:#fff;}
+
+.hero{
+  min-height:75vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:3.5rem 1.5rem 2rem;
+}
+.fire-tag{
+  font-family:'Oswald',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--fire);
+  background:rgba(255,69,0,0.1);
+  border:1px solid var(--fire);
+  padding:5px 20px;
+  border-radius:30px;
+  margin-bottom:1.2rem;
+}
+.hero h1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2.6rem, 6.5vw, 5rem);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  line-height:1.1;
+  margin-bottom:1.2rem;
+  background:linear-gradient(180deg,#fff 20%,var(--gold-fire) 70%,var(--fire) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.motivation-line{
+  font-family:'Oswald',sans-serif;
+  font-size:1.6rem;
+  letter-spacing:1px;
+  color:var(--fire);
+  min-height:2.6rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:2rem;
+}
+
+/* 10 Bob Mundarijasi */
+.toc-bar{
+  max-width:1250px;
+  margin:0 auto 3.5rem;
+  padding:1.5rem 2rem;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+.toc-title{
+  font-family:'Oswald',sans-serif;
+  font-size:1.4rem;
+  color:var(--fire);
+  margin-bottom:1.2rem;
+  letter-spacing:1px;
+}
+.toc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+.toc-item{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:8px 12px;
+  border-radius:8px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:600;
+  transition:all 0.25s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.toc-item:hover{
+  background:rgba(255,69,0,0.15);
+  border-color:var(--fire);
+  color:var(--fire);
+  transform:translateX(4px);
+}
+.toc-item span{color:var(--gold-fire);font-family:'Oswald',sans-serif;font-size:0.95rem;}
+
+/* 10 Bob Darslik */
+.chapters-wrapper{
+  max-width:1250px;
+  margin:0 auto 6rem;
+  padding:0 2rem;
+}
+.fit-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:3rem 2.5rem;
+  margin-bottom:3.5rem;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+  position:relative;
+  overflow:hidden;
+}
+.fit-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:6px;height:100%;
+  background:linear-gradient(to bottom, var(--fire), var(--gold-fire));
+}
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.card-badge{
+  font-family:'Oswald',sans-serif;
+  font-size:1rem;
+  letter-spacing:1px;
+  color:var(--gold-fire);
+  background:rgba(255,165,0,0.12);
+  border:1px solid var(--gold-fire);
+  padding:4px 14px;
+  border-radius:20px;
+}
+.card-title{
+  font-family:'Oswald',sans-serif;
+  font-size:2.2rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:#fff;
+  margin-bottom:0.8rem;
+}
+.card-desc{
+  font-size:1.05rem;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:2rem;
+}
+.card-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2.5rem;
+  align-items:center;
+  margin-bottom:2.5rem;
+}
+.card-img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  border-radius:14px;
+  border:1px solid rgba(255,69,0,0.3);
+}
+.card-body h4{
+  font-family:'Oswald',sans-serif;
+  font-size:1.4rem;
+  letter-spacing:0.5px;
+  color:var(--gold-fire);
+  margin-bottom:0.8rem;
+}
+.card-body p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+  line-height:1.8;
+  margin-bottom:1.2rem;
+}
+.exercise-list{
+  list-style:none;
+}
+.exercise-list li{
+  position:relative;
+  padding-left:1.5rem;
+  margin-bottom:0.6rem;
+  color:#f1f5f9;
+  font-size:0.92rem;
+}
+.exercise-list li::before{
+  content:'🔥';
+  position:absolute;
+  left:0;
+  font-size:0.85rem;
+}
+.sets-reps-bar{
+  display:flex;
+  gap:1.5rem;
+  margin-top:1.5rem;
+  padding:1rem;
+  background:rgba(0,0,0,0.4);
+  border-radius:10px;
+  border:1px solid rgba(255,69,0,0.2);
+}
+.sr-item strong{
+  font-family:'Oswald',sans-serif;
+  font-size:1.2rem;
+  color:var(--fire);
+  display:block;
+}
+.sr-item span{font-size:0.75rem;color:var(--muted);text-transform:uppercase;}
+.card-action-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.btn-finish{
+  background:linear-gradient(135deg,var(--fire),#c22d00);
+  color:#fff;
+  font-family:'Oswald',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:1px;
+  border:none;
+  padding:8px 24px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-finish:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 20px var(--fire);
+}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:30px;right:30px;
+  background:#14161f;
+  border:1px solid var(--fire);
+  box-shadow:0 0 25px var(--fire-glow);
+  color:#fff;
+  padding:1rem 1.8rem;
+  border-radius:10px;
+  z-index:9999;
+  font-weight:600;
+  opacity:0;
+  transform:translateY(20px);
+  pointer-events:none;
+  transition:all 0.3s ease;
+}
+#toast.show{opacity:1;transform:translateY(0);}
+
+footer{
+  text-align:center;
+  padding:3.5rem 2rem;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:0.85rem;
+  background:#050508;
+}
+@media(max-width:850px){
+  header{padding:1rem;}
+  nav{display:none;}
+  .card-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<canvas id="emberCanvas"></canvas>
+
+<div class="site-content">
+  <header>
+    <div class="brand">
+      TOXA <span>FITNES • 10 BOB</span>
+    </div>
+    <nav>
+      <a href="#toc">Mundarija</a>
+      <a href="#f1">1. Ko'krak</a>
+      <a href="#f2">2. Orqa</a>
+      <a href="#f6">6. Oyoqlar</a>
+      <a href="#f8">8. Oziqlanish</a>
+    </nav>
+    <div class="lang-box">
+      <button class="l-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="l-btn" onclick="setLang('ru')">RU</button>
+      <button class="l-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="fire-tag">
+      ⚡ 10 TA TO'LIQ ANATOMIK VA MASHG'ULOTLAR BOBI ⚡
+    </div>
+    <h1>Erkaklar Bodibilding va Kuch Darsligi</h1>
+    <div class="motivation-line">
+      <span>Temir intizom, to'g'ri oziqlanish va mukammal tana anatomiyasi...</span>
+    </div>
+  </section>
+
+  <!-- Mundarija -->
+  <div class="toc-bar" id="toc">
+    <div class="toc-title">🏋️‍♂️ Darslik Mundarijasi (10 ta Kengaytirilgan Mavzu):</div>
+    <div class="toc-grid">
+      <a href="#f1" class="toc-item"><span>01</span> Ko'krak Mushaklari (Chest)</a>
+      <a href="#f2" class="toc-item"><span>02</span> Keng va Qalin Orqa (Back)</a>
+      <a href="#f3" class="toc-item"><span>03</span> 3D Shaklli Yelka (Shoulders)</a>
+      <a href="#f4" class="toc-item"><span>04</span> Qo'llar: Biceps & Triceps</a>
+      <a href="#f5" class="toc-item"><span>05</span> Po'latdek Qorin Matbuoti (Abs)</a>
+      <a href="#f6" class="toc-item"><span>06</span> Baza Oyoq Mashqlari (Legs)</a>
+      <a href="#f7" class="toc-item"><span>07</span> Kardio & Yurak Chidamliligi</a>
+      <a href="#f8" class="toc-item"><span>08</span> Oziqlanish & Makroslar (Diet)</a>
+      <a href="#f9" class="toc-item"><span>09</span> Gormonlar, Uyqu va Tiklanish</a>
+      <a href="#f10" class="toc-item"><span>10</span> Shaxsiy Dastur & Overload</a>
+    </div>
+  </div>
+
+  <!-- 10 TA BOB -->
+  <main class="chapters-wrapper">
+
+    <!-- 1 -->
+    <article class="fit-card" id="f1">
+      <div class="card-header">
+        <span class="card-badge">1-BOB • KO'KRAK QAFASI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 12 daqiqa</span>
+      </div>
+      <h2 class="card-title">Katta Ko'krak Mushaklari (Pectoralis Major) Anatomiyasi</h2>
+      <p class="card-desc">Ko'krak mushaklari yuqori (klavikulyar), o'rta (sternal) va pastki qismlardan iborat. Eng katta massani yotib shtanga ko'tarish va 30 daraja qiyalikdagi gantellar bilan siqish beradi.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80" alt="Chest Workout"/>
+        <div class="card-body">
+          <h4>Top 3 Samarali Mashqlar:</h4>
+          <p>Yelka kuraklarini birlashtirish (retraction) ko'krak mushaklarini to'liq ochadi va yelka bo'g'imlarini shikastlanishdan asraydi.</p>
+          <ul class="exercise-list">
+            <li><strong>Yotib shtanga ko'tarish (Bench Press):</strong> Baza mashqi, 4 podxod x 6-8 takror.</li>
+            <li><strong>Qiyalikda gantel ko'tarish (Incline Dumbbell):</strong> Ko'krak yuqori qismini qalinlashtirish uchun 30 daraja burchakda.</li>
+            <li><strong>Brusda qo'shimcha og'irlik bilan tushish (Dips):</strong> Pastki chiziqni chuqurlashtiruvchi kuch mashqi.</li>
+          </ul>
+          <div class="sets-reps-bar">
+            <div class="sr-item"><strong>Haftalik Hajm:</strong><span>14-18 Podxod</span></div>
+            <div class="sr-item"><strong>Intensivlik:</strong><span>RPE 8-9</span></div>
+            <div class="sr-item"><strong>Dam Olish:</strong><span>2-3 Daqiqa</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Har bir takrorning tushirish (ekssentrik) fazasini 2-3 soniya sekin bajaring.</span>
+        <button class="btn-finish" onclick="showToast('1-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="fit-card" id="f2">
+      <div class="card-header">
+        <span class="card-badge">2-BOB • ORQA MUSHAKLARI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 14 daqiqa</span>
+      </div>
+      <h2 class="card-title">V-Shaklidagi Keng va Qalin Orqa (Latissimus Dorsi)</h2>
+      <p class="card-desc">Orqa mushaklari qanotlar (lats), trapetsiya va umurtqa pog'onasi rostlovchilarini (erectors) o'z ichiga oladi. Kenglik uchun vertikal tortilish, qalinlik uchun gorizontal tortilish kerak.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=800&q=80" alt="Back Pull-ups"/>
+        <div class="card-body">
+          <h4>V-Taper Qurish Sirlari:</h4>
+          <p>Tortilish vaqtida qo'llar bilan emas, balki tirsaklarni pastga va orqaga yetaklash orqali qanot mushaklari maksimal qisqaradi.</p>
+          <ul class="exercise-list">
+            <li><strong>Keng usulda Turnik (Weighted Pull-ups):</strong> Qanotlarni yoyish uchun eng mukammal harakat.</li>
+            <li><strong>Egilib shtanga tortish (Bent-over Row):</strong> Orqa qalinligi va o'rta trapetsiya uchun.</li>
+            <li><strong>Stano-tyaga (Deadlift):</strong> Butun orqa zanjirini mustahkamlovchi og'ir baza harakati.</li>
+          </ul>
+          <div class="sets-reps-bar">
+            <div class="sr-item"><strong>Haftalik Hajm:</strong><span>16-20 Podxod</span></div>
+            <div class="sr-item"><strong>Tiklanish:</strong><span>72 Soat</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Qanot mushaklarini his qilish uchun ko'krakni oldinga chiqarib tortiling.</span>
+        <button class="btn-finish" onclick="showToast('2-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="fit-card" id="f3">
+      <div class="card-header">
+        <span class="card-badge">3-BOB • YELKA MUSHAKLARI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="card-title">3D Dumaloq Yelka (Deltoidlar: Old, Yon va Orqa Bog'lamlar)</h2>
+      <p class="card-desc">Yelkaning yon bog'lami (lateral delt) erkak siluetini vizual ravishda ancha kengroq ko'rsatadi. Orqa bog'lam (rear delt) esa qomatni to'g'irlab, dumaloq 3D effekt beradi.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?auto=format&fit=crop&w=800&q=80" alt="Shoulders Workout"/>
+        <div class="card-body">
+          <h4>Deltoidlar Mashg'ulot Rejasi:</h4>
+          <p>Yon deltoidlar kichik mushak bo'lgani sababli, ularga o'rtacha og'irlikda yuqori takror (12-15) va qisqa dam olish bilan qon to'ldirish (pump) samarali.</p>
+          <ul class="exercise-list">
+            <li><strong>Harbiy press (Overhead Press):</strong> Tik turib shtangani bosh uzra ko'tarish — asosiy kuch.</li>
+            <li><strong>Gantellarni yonga ko'tarish (Lateral Raises):</strong> Yon qanotlar kengligi uchun har haftalik mashq.</li>
+            <li><strong>Kabelda yuzga tortish (Face Pulls):</strong> Orqa deltoid va rotator cuff bo'g'imlarini sog'lom saqlash.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Yonga ko'tarishda tana silkinishidan (chiting) saqlaning, tirsak doim bilakdan yuqori bo'lsin.</span>
+        <button class="btn-finish" onclick="showToast('3-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="fit-card" id="f4">
+      <div class="card-header">
+        <span class="card-badge">4-BOB • QO'L MUSHAKLARI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 10 daqiqa</span>
+      </div>
+      <h2 class="card-title">Kuchli Qo'llar: Biceps Cho'qqisi va Tricepsning 3 Boshi</h2>
+      <p class="card-desc">Qo'l hajmining 65% qismini triceps tashkil etadi. Katta qo'llar qurish uchun faqat biceps emas, balki tricepsning uzun boshini rivojlantirish zarur.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Arms Biceps Triceps"/>
+        <div class="card-body">
+          <h4>Izolyatsiya va Super-setlar:</h4>
+          <p>Biceps uchun bilakni burish (supinatsiya) va tirsakni qimirlatmaslik shart. Triceps uchun bosh orqasidan cho'zuvchi harakatlar uning uzun boshini nishonga oladi.</p>
+          <ul class="exercise-list">
+            <li><strong>Shtanga bilan bukish (Barbell Curl):</strong> Bicepsning umumiy massasi va kuchi uchun.</li>
+            <li><strong>Bolg'acha usul (Hammer Curl):</strong> Brachialis mushagini o'stirib, bicepsni yuqoriga itaradi.</li>
+            <li><strong>Fransuzcha press (Skull Crushers):</strong> Tricepsning lateral va uzun boshlari uchun.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Qo'llarni haftasiga 1 marta ko'krak/orqa kunidan keyin yoki alohida kunda ishlang.</span>
+        <button class="btn-finish" onclick="showToast('4-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="fit-card" id="f5">
+      <div class="card-header">
+        <span class="card-badge">5-BOB • QORIN MATBUOTI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="card-title">Po'latdek Qorin Matbuoti (Kubiklar va Core Stabilizatsiyasi)</h2>
+      <p class="card-desc">'Press oshxonada yaratiladi' — bu qoida to'g'ri, ammo qorin mushaklarini kubik holida bo'rttirib chiqarish uchun ularni og'irlik bilan gipertrofiya qilish shart.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Core Abs Workout"/>
+        <div class="card-body">
+          <h4>Pressning 3 Asosiy Funksiyasi:</h4>
+          <p>Umurtqani bukish, tos suyagini yuqoriga ko'tarish va aylanishga qarshilik (anti-rotation). Ushbu harakatlar bel sohasini jarohatlardan asraydi.</p>
+          <ul class="exercise-list">
+            <li><strong>Turnikda oyoqlarni ko'tarish (Hanging Leg Raise):</strong> Pastki qorin mushaklari uchun eng zo'r mashq.</li>
+            <li><strong>Blokda qorinni bukish (Cable Crunch / Namozxon):</strong> Qo'shimcha og'irlik bilan qorin tolalari gipertrofiyasi.</li>
+            <li><strong>Ab Wheel (Rolik bilan yoyilish):</strong> Butun tana o'zagi (core) uchun eng og'ir statik-dinamik sinov.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Press ko'rinishi uchun tana yog'i erkaklarda 10-12% dan past bo'lishi kerak.</span>
+        <button class="btn-finish" onclick="showToast('5-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="fit-card" id="f6">
+      <div class="card-header">
+        <span class="card-badge">6-BOB • OYOQ MUSHAKLARI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 13 daqiqa</span>
+      </div>
+      <h2 class="card-title">Oyoq Mushaklari (Kvadriceps, Biceps Femoris va Boldir)</h2>
+      <p class="card-desc">Oyoq mashqlari tanadagi eng yirik mushak guruhini ishga solib, tabiiy anabolik gormonlar (o'sish gormoni va testosteron) ajralishini eng yuqori darajada stimulyatsiya qiladi.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt="Heavy Squats"/>
+        <div class="card-body">
+          <h4>Pritor (Squat) Va Unumdorlik:</h4>
+          <p>To'liq chuqurlikdagi pritor son, dumba va orqa zanjirini teng rivojlantiradi. Tizzalar barmoqlar yo'nalishida harakatlanishi shart.</p>
+          <ul class="exercise-list">
+            <li><strong>Shtanga bilan Pritor (Barbell Back Squat):</strong> Barcha sportlarning shohi bo'lgan baza mashqi.</li>
+            <li><strong>Bolgarcha bir oyoqda o'tirish (Bulgarian Split Squat):</strong> Nomutanosiblikni yo'qotuvchi chuqur yuklama.</li>
+            <li><strong>Rumincha tortish (Romanian Deadlift):</strong> Son orqa qismi (hamstrings) gipertrofiyasi uchun.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Hech qachon 'Oyoq kunini' (Leg Day) o'tkazib yubormang — bu umumiy tananing poydevoridir.</span>
+        <button class="btn-finish" onclick="showToast('6-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="fit-card" id="f7">
+      <div class="card-header">
+        <span class="card-badge">7-BOB • KARDIO VA YURAK</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="card-title">Kardio Mashg'ulotlar: Yurak-Qon Tomir va VO2 Max Tizimi</h2>
+      <p class="card-desc">Bodibilderlar uchun kardio faqat yog' yoqish vositasi emas, balki og'ir podxodlar orasida tezroq tiklanish va yurak chap qorinchasini kuchaytirish kalitidir.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=800&q=80" alt="Cardio Sprint"/>
+        <div class="card-body">
+          <h4>HIIT vs LISS: Qaysi Biri Afzal?</h4>
+          <p>LISS (past intensivlikdagi uzoq yurish) mushaklarni asragan holda sof yog'ni yoqadi. HIIT (qisqa intervalli sprint) esa o'pka hajmi va mitoxondriyalar zichligini oshiradi.</p>
+          <ul class="exercise-list">
+            <li><strong>12-3-30 Usuli:</strong> Yugurish yo'lakchasida 12 gradus qiyalikda, 5 km/s tezlikda 30 daqiqa yurish.</li>
+            <li><strong>Zonali Puls Nazorati (Zone 2):</strong> Maksimal yurak urishining 60-70% qismida yog' oksidlanishi maksimal bo'ladi.</li>
+            <li><strong>Eshkak Eshish Trenajyori (Rowing):</strong> Butun tanani qamrab oluvchi, bo'g'imlarga xavfsiz kardio.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Kardioga kuch mashg'ulotidan keyin 20-30 daqiqa yoki alohida tongda vaqt ajrating.</span>
+        <button class="btn-finish" onclick="showToast('7-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="fit-card" id="f8">
+      <div class="card-header">
+        <span class="card-badge">8-BOB • SPORT OZIQLANISHI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 15 daqiqa</span>
+      </div>
+      <h2 class="card-title">Makronutrientlar: Oqsil Sintezi, Uglevodlar va Kreatin</h2>
+      <p class="card-desc">Mashg'ulot zaldagi mushak tolasini parchalaydi; mushak o'sishi (anabolizm) faqat oshxonada to'g'ri makroslar bilan ta'minlanganda sodir bo'ladi.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Healthy Nutrition"/>
+        <div class="card-body">
+          <h4>Oziqlanish Formulalari:</h4>
+          <p>Mushak o'sishi uchun kuniga har 1 kg tana vazniga 1.6 - 2.2 gramm sifatli oqsil talab etiladi. Murakkab uglevodlar esa glikogen zaxirasini to'ldiradi.</p>
+          <ul class="exercise-list">
+            <li><strong>Kreatin Monogidrat (5g/kun):</strong> Dunyoda eng ko'p ilmiy isbotlangan, ATF quvvatini va mushak kuchini 15% ga oshiruvchi qo'shimcha.</li>
+            <li><strong>Leysin va Oqsil Sintezi:</strong> Har bir taomlanishda kamida 3g leysin aminokislotasi bo'lishi mTOR signalini yoqadi.</li>
+            <li><strong>Suv Balansi:</strong> Har bir mushak hujayrasining 70% qismi suvdan iborat; kuniga 3-4 litr toza suv ichish shart.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Bir martada 100g oqsil yemang; kun davomida 4-5 mahal 30-40 grammdan taqsimlang.</span>
+        <button class="btn-finish" onclick="showToast('8-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="fit-card" id="f9">
+      <div class="card-header">
+        <span class="card-badge">9-BOB • TIKLANISH VA UYQU</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="card-title">Tiklanish: Chuqur Uyqu, Testosteron va Markaziy Asab Tizimi</h2>
+      <p class="card-desc">Mushaklar faqat uyqu vaqtida, ayniqsa REM va chuqur (Slow-Wave) fazalarida ajraladigan tabiiy somatotrop gormon (GH) yordamida o'sadi.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80" alt="Sleep Recovery"/>
+        <div class="card-body">
+          <h4>Haddan Tashqari Zo'riqish (Overtraining):</h4>
+          <p>Agar doimiy charchoq, uyqusizlik va ishtaha yo'qolsa — bu markaziy asab tizimining (CNS) haddan tashqari toliqishidir. Har 8-10 haftada 1 hafta yengil 'Deload' qilish shart.</p>
+          <ul class="exercise-list">
+            <li><strong>7.5 - 8.5 Soatlik Uyqu:</strong> 6 soatdan kam uxlash testosteron darajasini 15% ga pasaytiradi va kortizolni oshiradi.</li>
+            <li><strong>Magniy Glitsinat & Sink (ZMA):</strong> Asab tizimini tinchlantirish va uyqu sifatini chuqurlashtirish uchun kechqurun.</li>
+            <li><strong>Kontrastli Dush va Massaj:</strong> Qon aylanishini tezlashtirib, sut kislotasi (laktat) chiqishini jadallashtiradi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Zaldagi kuchingiz uyqudagi dam olishingizga to'g'ri proportsionaldir.</span>
+        <button class="btn-finish" onclick="showToast('9-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="fit-card" id="f10">
+      <div class="card-header">
+        <span class="card-badge">10-BOB • DASTURLASH</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 13 daqiqa</span>
+      </div>
+      <h2 class="card-title">Progressive Overload Qonuni va Push/Pull/Legs Dasturi</h2>
+      <p class="card-desc">Mushak yangi stimulsiz hech qachon o'smaydi. Progressive Overload (Muntazam yuklamani oshirish) — har hafta shtangaga 1 kg qo'shish yoki 1 ta qo'shimcha takror bajarish demakdir.</p>
+      
+      <div class="card-grid">
+        <img class="card-img" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Training Log"/>
+        <div class="card-body">
+          <h4>Push / Pull / Legs (PPL) Splitining Mukammalligi:</h4>
+          <p>Har bir mushak guruhini haftasiga 2 marta optimal tiklanish bilan ishlash imkonini beruvchi dunyodagi eng mashhur bodibilding spleti.</p>
+          <ul class="exercise-list">
+            <li><strong>Dushanba (Push):</strong> Ko'krak, old/yon yelka, tritseps (Itarish mushaklari).</li>
+            <li><strong>Chorshanba (Pull):</strong> Orqa, orqa yelka, bitseps, trapetsiya (Tortish mushaklari).</li>
+            <li><strong>Juma (Legs):</strong> Kvadriceps, son orqasi, dumba, press (Oyoq kuni).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-action-bar">
+        <span style="color:var(--fire);font-weight:600;">Asosiy qoida: Har bir mashg'ulot natijalarini kundalikka yozib boring va o'tgan haftani yangilang!</span>
+        <button class="btn-finish" onclick="showToast('Tabriklaymiz! Fitnes va Bodibilding bo\'yicha barcha 10 bobni tamomladingiz!')">Barcha 10 Bobni Yakunlash 🎓</button>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Toxa Fitnes. Erkaklar kuchi va sog'lom qomati bo'yicha to'liq 10 boblik amaliy darslik.</p>
+  </footer>
+</div>
+
+<div id="toast">🔔 <span id="toastMsg">Xabar</span></div>
+
+<script>
+// Ember canvas
+const canvas = document.getElementById('emberCanvas');
+const ctx = canvas.getContext('2d');
+let w, h;
+function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize', resize);
+
+const embers = [];
+for(let i=0; i<60; i++){
+  embers.push({
+    x: Math.random()*w, y: Math.random()*h,
+    size: Math.random()*2.5 + 1,
+    speedY: Math.random()*1.5 + 0.5,
+    speedX: (Math.random()-0.5)*0.8,
+    alpha: Math.random()*0.6 + 0.2
+  });
+}
+function drawEmbers(){
+  ctx.clearRect(0,0,w,h);
+  for(let e of embers){
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.size, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255, 69, 0, ${e.alpha})`;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = '#ff4500';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    e.y -= e.speedY;
+    e.x += e.speedX;
+    if(e.y < 0){ e.y = h + 10; e.x = Math.random()*w; }
+  }
+  requestAnimationFrame(drawEmbers);
+}
+drawEmbers();
+
+// Toast
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Multilingual switch
+function setLang(lang){
+  document.querySelectorAll('.l-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang));
+  showToast(lang.toUpperCase() + " tili tanlandi!");
+}
+</script>
+</body>
+</html>
